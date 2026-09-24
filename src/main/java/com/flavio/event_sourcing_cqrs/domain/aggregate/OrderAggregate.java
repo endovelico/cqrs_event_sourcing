@@ -14,6 +14,10 @@ public class OrderAggregate {
     private final List<DomainEvent> newEvents = new ArrayList<>();
     private OrderState state = OrderState.empty();
 
+    public OrderAggregate() {
+
+    }
+
     public OrderAggregate(List<DomainEvent> history) {
         history.forEach(this::apply);
     }
@@ -24,6 +28,12 @@ public class OrderAggregate {
         }
 
         raise(new OrderCreated(id, Instant.now(), customerId));
+    }
+
+    public static OrderAggregate rehydrate(List<DomainEvent> history) {
+        OrderAggregate aggregate = new OrderAggregate();
+        history.forEach(aggregate::apply);
+        return aggregate;
     }
 
     private void raise(DomainEvent event) {

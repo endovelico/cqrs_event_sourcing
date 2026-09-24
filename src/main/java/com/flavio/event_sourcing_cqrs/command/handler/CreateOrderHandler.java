@@ -15,8 +15,9 @@ public class CreateOrderHandler {
     }
 
     public void handle(CreateOrderCommand cmd) {
+
         var history = eventStore.load(cmd.orderId());
-        var aggregate = new OrderAggregate(history);
+        var aggregate = OrderAggregate.rehydrate(history);
 
         aggregate.create(cmd.orderId(), cmd.customerId());
 
